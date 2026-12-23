@@ -1,0 +1,42 @@
+# Al subir cambios a main: ejecuta las pruebas y, si "version" de package.json
+# es nueva, publica la release que descargan los usuarios.
+name: Pruebas y release
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - run: npm test
+      - name: Crear la release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "La v$VERSION ya está publicada."
+            exit 0
+          fi
+          node scripts/notas.mjs "$VERSION" > /tmp/notas.md
+          NOMBRE=SCP-SL-Map-Viewer
+          mkdir -p "/tmp/zip/$NOMBRE"
+          git archive HEAD | tar -x -C "/tmp/zip/$NOMBRE"
+          rm -rf "/tmp/zip/$NOMBRE/.github"
+          cp -r node_modules "/tmp/zip/$NOMBRE/"
+          (cd /tmp/zip && zip -qr "/tmp/$NOMBRE.zip" "$NOMBRE")
+          gh release create "v$VERSION" "/tmp/$NOMBRE.zip" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file /tmp/notas.md

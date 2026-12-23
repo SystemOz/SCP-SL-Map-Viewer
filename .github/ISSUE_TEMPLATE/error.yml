@@ -1,0 +1,7 @@
+name: Error o idea
+description: Algo falla o quieres proponer una mejora
+body:
+  - type: textarea
+    id: detalle
+    attributes: { label: Qué pasa o qué propones, description: Si es un error, pega también el texto de la ventana negra }
+    validations: { required: true }

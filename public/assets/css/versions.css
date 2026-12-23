@@ -1,0 +1,70 @@
+/* Versiones del juego, actualizaciones y acciones del mapa */
+#versionsToggle{position:relative}
+#versionsToggle.has-news::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--heavy)}
+.versions-panel{width:min(440px,100vw)}
+.versions-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.ver-card{border:1px solid #2b4252;border-radius:12px;background:#0f1b26;padding:13px;color:#dfeaf2;font-size:12px;line-height:1.55}
+.ver-card.active{border-color:var(--light)}
+.ver-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ver-card-head strong{font:800 15px 'JetBrains Mono',Consolas,monospace;margin-right:auto;overflow-wrap:anywhere}
+.ver-card small{display:block;margin-top:5px;color:#93a9b9;font-size:10px;letter-spacing:.3px}
+.ver-card p{margin:9px 0 0;color:#b9c9d5}
+.ver-card ol{margin:9px 0 0;padding-left:20px;color:#dfeaf2}
+.ver-card li{margin-bottom:5px}
+.ver-card code{display:block;margin-top:6px;padding:7px 9px;border-radius:7px;background:#080d12;color:#bdf0e6;font:500 11px 'JetBrains Mono',Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.ver-actions{display:flex;gap:7px;margin-top:10px}
+.ver-actions:empty{display:none}
+.ver-badge{border:1px solid #3a4f5f;border-radius:999px;padding:2px 8px;font-size:9px;font-weight:800;letter-spacing:.4px;color:#a9bac7;white-space:nowrap}
+.ver-badge.ok{color:var(--success);border-color:#36654f}
+.ver-badge.warn{color:var(--poi-check);border-color:#6a5733}
+.ver-badge.bad{color:var(--poi-scp);border-color:#74404d}
+.ver-badge.beta{color:#c6c4ff;border-color:#4e4c80}
+.ver-app{border-top:1px solid #263b4a;padding-top:12px;font-size:12px;color:#dfeaf2}
+.ver-app p{margin:4px 0 9px;color:#a9bac7;line-height:1.5}
+.ver-muted{font-size:10px;color:#93a9b9;line-height:1.6}
+.source-pill.is-ok{color:var(--success);border-color:#36654f}
+.source-pill.is-warn{color:var(--poi-check);border-color:#6a5733}
+.source-pill.is-bad{color:var(--poi-scp);border-color:#74404d}
+.seed-launcher .map-select{flex:0 1 auto;min-width:0;padding:12px 8px}
+.text-button{border:0;background:none;padding:0;color:var(--light);font:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.version-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.version-row label{display:grid;gap:4px;font-size:9px;font-weight:800;letter-spacing:.6px;color:#8fa0b1}
+.version-row .map-select{width:100%;max-width:none}
+.natural-room.dimmed{opacity:.18}
+#viewerPage .topline-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#viewerPage .viewer-topline .small-button,#viewerPage .source-pill{white-space:nowrap;flex:none}
+:is(button,select,input,a,[tabindex]):focus-visible{outline:2px solid var(--light);outline-offset:2px}
+@media(max-width:1180px){#viewerPage .topline-meta{display:none}}
+
+/* Móvil: el mapa va primero y la página se desplaza; antes los controles quedaban cortados */
+@media(max-width:760px){
+  .site-header .brand-name,#navHome{display:none}
+  .site-header{gap:4px;padding:0 10px}
+  .site-header .nav-button{white-space:nowrap;padding:8px 7px;font-size:10px}
+  html:has(#viewerPage:not(.hidden)),body:has(#viewerPage:not(.hidden)){height:auto;overflow:auto}
+  #viewerPage:not(.hidden){height:auto;overflow:visible}
+  #viewerPage .viewer-topline{height:auto;min-height:0;flex:none;flex-wrap:wrap;gap:8px;padding:10px 12px}
+  #viewerPage .viewer-topline .seed-label,#viewerPage .viewer-topline .grow{display:none}
+  #viewerPage .viewer-topline .small-button{flex:1}
+  #viewerPage .viewer-layout{height:auto;overflow:visible}
+  #viewerPage .map-panel{order:1;flex:none;height:auto}
+  #viewerPage .sidebar{order:2;display:flex;max-height:none;overflow:visible}
+  #viewerPage .map-toolbar{max-height:none;overflow:visible}
+  #viewerPage .toolbar-controls{flex-wrap:wrap;margin-left:0}
+  #viewerPage .workspace{flex:none;height:62dvh;min-height:340px}
+  #viewerPage .map-status .status-right{display:none}
+  html:has(#homePage:not(.hidden)),body:has(#homePage:not(.hidden)){height:auto;overflow:auto}
+  #homePage:not(.hidden){height:auto;max-height:none;overflow:visible;padding:20px 14px;align-items:flex-start}
+  #homePage .home-content{transform:none}
+  .seed-launcher{flex-wrap:wrap}
+  .seed-launcher input{flex:1 1 55%}
+  .seed-launcher .primary-button{flex:1 1 100%}
+}
+#versionsCheck{border-color:#31566a;background:#14303d;color:#c7eefa}
+.room-label.hall-code{fill:#4aa3ff;font-weight:700}
+.ver-help{font-size:12px;color:#b9c9d5;line-height:1.55}
+.ver-help summary{cursor:pointer;color:var(--light);font-weight:700}
+.ver-help p{margin:6px 0 0}
+.ver-app a{color:var(--light)}
+a.author{text-decoration:none}
+a.author:hover b{text-decoration:underline}

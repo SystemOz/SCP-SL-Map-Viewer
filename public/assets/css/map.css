@@ -1,0 +1,29 @@
+.map-grid,.map-grid.single-map{gap:22px;align-items:start}
+.zone-turn{background:#142330;border:1px solid #31495a;border-radius:7px;color:#c9e4f3;padding:5px 10px;cursor:pointer;font-size:17px}
+.zone-turn:hover{background:#28485c;color:white}
+
+.map-select{background:#15212c;border:1px solid #35485a;border-radius:8px;color:#d9e7f4;font:700 10px 'JetBrains Mono',monospace;padding:8px;max-width:165px}
+.pair-only[hidden]{display:none!important}.pair-plus{color:#7c9cb1;font-weight:900}
+.map-grid.natural-grid{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:24px;align-items:start}
+.map-grid.natural-grid.single-map{grid-template-columns:1fr}
+.natural-zone{min-width:0;background:transparent;overflow:visible}
+.floating-title{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px 3px;color:#d8e9fa;letter-spacing:.6px;font-size:10px;background:transparent;border:0}
+.floating-title>i{flex:0 0 8px;height:8px;border-radius:50%;background:var(--zone,var(--light))}
+.floating-title strong{font-size:11px}
+.floating-title .zone-turn-group{margin-left:auto;display:flex;gap:7px;align-items:center;color:#94b1c4;font:10px 'JetBrains Mono',monospace}
+.floating-title .zone-turn{font-size:15px;padding:3px 8px}
+.natural-map-wrap{overflow:auto;min-width:0;max-width:100%;text-align:center}
+.natural-svg{display:block;max-width:none;overflow:visible;margin:0 auto}
+.natural-room{cursor:pointer;outline:none;--room-accent:#8bc5f3}
+.hit-area{pointer-events:all}
+.room-label,.room-coords{fill:#f5faff;stroke:#07192d;stroke-width:1.5px;paint-order:stroke;stroke-linejoin:round;font:800 7px 'JetBrains Mono',monospace;text-anchor:middle;pointer-events:none;letter-spacing:-.25px}
+.room-coords{fill:#b6d4f1;font-size:5.5px;stroke-width:1px}
+.seam{stroke:#3f8dc2;stroke-width:6;opacity:.74;stroke-linecap:round;pointer-events:none}
+.seam.exact{stroke:#5d9de4;opacity:.65;stroke-width:5}
+.seam.estimated{stroke:#5b81a1;opacity:.33;stroke-dasharray:2 4;stroke-width:2}
+.joined-layout{display:flex;align-items:flex-start;justify-content:center;gap:28px}
+.joined-layout .natural-zone{flex:0 1 auto;min-width:0;max-width:100%}
+.joined-layout.joined-one .natural-zone{max-width:100%}
+/* Keep the original compact zone tabs and the left side room inspector. */
+@media(max-width:1300px){.map-grid.natural-grid{grid-template-columns:repeat(2,minmax(260px,1fr))}.joined-layout{justify-content:flex-start;overflow:auto}}
+@media(max-width:860px){.map-grid.natural-grid{grid-template-columns:1fr}.viewer-layout{grid-template-columns:1fr}.joined-layout{flex-direction:column}}

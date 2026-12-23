@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10"><link rel="icon" type="image/png" href="/assets/images/Icono.png">
+<title>SCP-SL · Seed Map Viewer | By iLxnOz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/map.css">
+<link rel="stylesheet" href="/assets/css/viewer.css">
+<link rel="stylesheet" href="/assets/css/versions.css">
+</head>
+<body>
+<header class="site-header">
+  <button class="brand" id="brandHome" aria-label="Ir al inicio">
+    <span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="/assets/images/Icono.png" alt="" draggable="false"></span>
+    <span class="brand-name">SCP<span>-SL</span></span>
+  </button>
+  <span class="brand-caption">SEED MAP VIEWER</span>
+  <span class="header-spacer"></span>
+  <button class="nav-button active" id="navHome">INICIO</button>
+  <button class="nav-button" id="navViewer">MAP VIEWER</button>
+  <button class="nav-button" id="versionsToggle" aria-controls="versionsPanel" aria-expanded="false">⟳ VERSIONES</button>
+  <button class="nav-button" id="historyToggle" aria-label="Abrir historial de seeds" aria-controls="seedHistoryPanel" aria-expanded="false">◷ HISTORIAL</button>
+  <a class="author" href="https://github.com/SystemOz/SCP-SL-Map-Viewer" target="_blank" rel="noopener" title="Ver en GitHub">By: <b>iLxnOz</b></a>
+</header>
+
+<div class="history-backdrop" id="historyBackdrop" hidden></div>
+<aside class="history-panel" id="seedHistoryPanel" aria-label="Historial de seeds" aria-hidden="true" inert>
+  <div class="history-heading"><div><span class="history-kicker">SCP-SL · MAP VIEWER</span><h2>◷ HISTORIAL DE SEEDS</h2></div><button type="button" class="history-icon-button" id="historyClose" aria-label="Cerrar historial">✕</button></div>
+  <p class="history-description">TUS ÚLTIMOS MAPAS, GUARDADOS EN ESTE NAVEGADOR.</p>
+  <div class="history-list" id="seedHistoryList"></div>
+  <div class="history-footer"><span id="historyCount">0 / 20 SEEDS</span><button type="button" id="historyClear" class="history-clear">♻ BORRAR TODO</button></div>
+</aside>
+
+<div class="history-backdrop" id="versionsBackdrop" hidden></div>
+<aside class="history-panel versions-panel" id="versionsPanel" aria-label="Versiones y actualizaciones" aria-hidden="true" inert>
+  <div class="history-heading"><div><span class="history-kicker">SCP-SL · MAP VIEWER</span><h2>⟳ VERSIONES</h2></div><button type="button" class="history-icon-button" id="versionsClose" aria-label="Cerrar versiones">✕</button></div>
+  <div class="versions-list" id="versionsList"></div>
+  <div id="versionsApp"></div>
+  <div class="history-footer"><span id="versionsStatus" role="status"></span><button type="button" id="versionsCheck" class="history-clear">BUSCAR AHORA</button></div>
+</aside>
+
+<main id="homePage" class="page home-page">
+  <div class="home-grid-bg"></div><div class="home-glow"></div>
+  <div class="home-content">
+    <section class="hero">
+      <div class="kicker"><i class="kicker-dot"></i> SCP: SECRET LABORATORY · COMMUNITY MAP VIEWER</div>
+      <h1>Una seed.<br><span>Toda la instalación.</span></h1>
+      <p>Introduce una seed y explora las habitaciones de Light Containment, Heavy Containment y Entrance Zone. Inspecciona sus coordenadas y descubre los conectores del mapa.</p>
+      <form class="seed-launcher" id="homeSeedForm">
+        <span class="seed-symbol">⌕</span>
+        <input id="homeSeedInput" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Introduce una seed" aria-label="Número de seed">
+        <select id="homeVersion" class="map-select" aria-label="Versión del juego"><option>14.2.9</option></select>
+        <button class="primary-button" id="homeGenerate" type="submit">GENERAR MAPA <span>↗</span></button>
+      </form>
+      <div class="seed-helper"><span class="status-pulse"></span><span>Rango 1 – 2,147,483,647</span><span>·</span><button type="button" class="text-button" data-random>Probar una seed aleatoria</button></div>
+      <div id="homeStatus" class="home-status" aria-live="polite"></div>
+    </section>
+
+    <section class="samples home-features" aria-label="Funciones del visor">
+      <div class="samples-title">EXPLORA LA INSTALACIÓN</div>
+      <div class="sample-grid feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--light"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="8" height="8" rx="1"/><rect x="21" y="3" width="8" height="8" rx="1"/><rect x="21" y="21" width="8" height="8" rx="1"/><path d="M11 16h5V7h5M16 16v9h5"/></svg></div>
+          <div class="feature-copy"><strong>MAPAS POR SEED</strong><small>DESCUBRE LA DISTRIBUCIÓN DE CADA PARTIDA.</small></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--heavy"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="13" r="8"/><path d="m19 19 9 9M9 13h8M13 9v8"/></svg></div>
+          <div class="feature-copy"><strong>ZOOM Y EXPLORACIÓN</strong><small>RECORRE LAS TRES ZONAS CON LIBERTAD.</small></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon feature-icon--entrance"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M11 4v24M11 11h16M11 20h16"/><circle cx="19" cy="15.5" r="1"/></svg></div>
+          <div class="feature-copy"><strong>DETALLES DE SALAS</strong><small>IDENTIFICA HABITACIONES Y CONEXIONES.</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="zone-preview" aria-label="Zonas disponibles">
+      <article class="zone-preview-card" style="--zone:var(--light)"><div class="zone-preview-art"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M20 42V28H48V14H72M48 28H82M48 28V48"/><rect x="12" y="34" width="16" height="16" rx="3"/><rect x="40" y="20" width="16" height="16" rx="3"/><rect x="66" y="6" width="16" height="16" rx="3"/></svg></div><strong><i class="zone-preview-dot"></i>LIGHT CONTAINMENT ZONE</strong><p>Habitaciones y pasillos de Light Containment.</p></article>
+      <article class="zone-preview-card" style="--zone:var(--heavy)"><div class="zone-preview-art"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M20 16H46V43H78M46 27H80M20 16V44"/><rect x="12" y="8" width="16" height="16" rx="3"/><rect x="38" y="19" width="16" height="16" rx="3"/><rect x="70" y="35" width="16" height="16" rx="3"/></svg></div><strong><i class="zone-preview-dot"></i>HEAVY CONTAINMENT ZONE</strong><p>Distribución de Heavy Containment.</p></article>
+      <article class="zone-preview-card" style="--zone:var(--entrance)"><div class="zone-preview-art"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M14 32H82M36 12V49M62 10V32"/><rect x="28" y="24" width="16" height="16" rx="3"/><rect x="54" y="24" width="16" height="16" rx="3"/><rect x="74" y="24" width="16" height="16" rx="3"/></svg></div><strong><i class="zone-preview-dot"></i>ENTRANCE ZONE</strong><p>Accesos, oficinas y salidas de Entrance Zone.</p></article>
+    </section>
+
+    <footer class="home-footer">
+      <span><strong>SCP-SL</strong> · Unofficial community viewer · Not affiliated with Northwood Studios.</span>
+      <span>Developed by <strong>iLxnOz</strong></span>
+    </footer>
+  </div>
+</main>
+
+<main id="viewerPage" class="page viewer-page hidden">
+  <div class="viewer-topline">
+    <span class="seed-label">CURRENT SEED</span><strong class="seed-top-value" id="topSeed">—</strong>
+    <span class="source-pill" id="sourceLabel">LOCAL</span>
+    <span class="grow"></span>
+    <span class="topline-meta" id="topMeta">—</span>
+    <button type="button" class="small-button" data-random title="Generar una seed al azar">ALEATORIA</button>
+    <button type="button" class="small-button" id="copyLink">COPIAR ENLACE</button>
+    <button type="button" class="small-button" id="savePng">GUARDAR PNG</button>
+  </div>
+  <div class="viewer-layout">
+    <aside class="sidebar">
+      <section class="side-section">
+        <div class="side-head"><span class="eyebrow">⌗ &nbsp; SEED</span><span class="micro">Mapa actual</span></div>
+        <div class="current-seed-card"><div class="small">SEED SELECCIONADA</div><div class="current-seed-number" id="sideSeed">—</div><div class="current-seed-meta" id="sideCount">—</div></div>
+        <form class="seed-load-row" id="viewerSeedForm"><input id="viewerSeedInput" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ESCRIBE OTRA SEED" aria-label="Otra seed"><button class="small-button light" type="submit">VER</button></form>
+        <div class="version-row">
+          <label>VERSIÓN<select id="viewerVersion" class="map-select"><option>14.2.9</option></select></label>
+          <label>EVENTO<select id="viewerHoliday" class="map-select"><option value="None">NORMAL</option><option value="Christmas">NAVIDAD</option><option value="Halloween">HALLOWEEN</option></select></label>
+        </div>
+      </section>
+      <section class="side-section">
+        <div class="side-head"><span class="eyebrow">◈ &nbsp; ZONAS</span><span class="micro">Room count</span></div>
+        <div class="zone-side-list" id="zoneSideList"></div>
+      </section>
+      <section class="side-section directory-section collapsed">
+        <div class="side-head"><span class="eyebrow">▤ &nbsp; DIRECTORIO DE SALAS</span><span class="micro" id="directoryCount">0</span></div>
+        <input class="room-search" id="roomSearch" placeholder="BUSCAR HABITACIÓN…" autocomplete="off">
+        <div class="room-list" id="roomList"></div>
+        <div class="micro" style="margin-top:8px;line-height:1.6">Selecciona una habitación para ver su nombre, geometría, coordenadas y conectores.</div>
+      </section>
+      <section class="side-section">
+        <div class="side-head"><span class="eyebrow">⌕ &nbsp; INSPECTOR DE SALAS</span><span class="micro" id="selectedIndex">—</span></div>
+        <div class="detail-card" id="roomDetail"><div class="detail-empty">Haz clic en una habitación del mapa o en el directorio para ver sus detalles.</div></div>
+      </section>
+      <section class="side-section">
+        <div class="side-head"><span class="eyebrow">⇩ &nbsp; IMPORTAR</span><span class="micro">Opcional</span></div>
+        <div class="import-panel">
+          <p>Abre los JSON de tu plugin SeedDump: un <b>mapgen-raw</b> añade una versión del juego y un <b>mapgen-snapshot</b> muestra una seed real.</p>
+          <div class="import-actions"><button class="small-button" id="importButton" type="button">IMPORTAR JSON</button><input id="fileInput" class="hidden" type="file" multiple accept=".json,application/json"></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="map-panel">
+      <div class="map-toolbar">
+        <div class="zone-tabs" id="zoneTabs">
+          <button class="zone-tab active" data-zone="LightContainment" style="--zone:var(--light)">LIGHT</button>
+          <button class="zone-tab" data-zone="HeavyContainment" style="--zone:var(--heavy)">HEAVY</button>
+          <button class="zone-tab" data-zone="Entrance" style="--zone:var(--entrance)">ENTRANCE</button>
+          <button class="zone-tab" data-zone="all" style="--zone:#d9e2ea">3 ZONAS</button>
+        </div>
+        <span class="toolbar-spacer"></span>
+        <div class="toolbar-controls">
+          <label class="toggle"><input type="checkbox" id="showConnectorMarks"> CONECTORES</label>
+          <label class="toggle"><input type="checkbox" id="showCoords"> COORDENADAS</label>
+          <label class="toggle"><input type="checkbox" id="showNames" checked> NOMBRES</label>
+          <label class="toggle" title="Muestra también las salas que el mapa del juego no rotula"><input type="checkbox" id="showExtraNames"> NOMBRES EXTRA</label>
+          <select id="viewMode" class="map-select" aria-label="Tipo de vista">
+            <option value="split">3 ZONAS SEPARADAS</option>
+            <option value="joined-all">TODA LA INSTALACIÓN</option>
+            <option value="pair">CONECTAR 2 ZONAS</option>
+          </select>
+          <select id="pairFirst" class="map-select pair-only" aria-label="Primera zona">
+            <option value="LightContainment">Light</option><option value="HeavyContainment" selected>Heavy</option><option value="Entrance">Entrance</option>
+          </select>
+          <span class="pair-only pair-plus">+</span>
+          <select id="pairSecond" class="map-select pair-only" aria-label="Segunda zona">
+            <option value="LightContainment">Light</option><option value="HeavyContainment">Heavy</option><option value="Entrance" selected>Entrance</option>
+          </select>
+
+          <span class="zoom-label" title="Q/E: cambiar de zona · R: RESTABLECER ZOOM · Arrastra el mapa con el mouse">ZOOM</span><button class="zoom-button" id="zoomOut" aria-label="Alejar">−</button><span class="zoom-readout" id="zoomReadout">100%</span><button class="zoom-button" id="zoomIn" aria-label="Acercar">+</button><button class="zoom-button" id="zoomReset" aria-label="Restablecer vista">⌂</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="map-status"><span class="map-heading"><span class="map-heading-icon">⌗</span><span id="mapTitle"><strong>VISTA DE LAS TRES ZONAS</strong></span></span><span class="status-right" id="mapSummary">Esperando seed…</span></div>
+        <div id="mapArea"><div class="empty-state"><div class="empty-box"><div class="empty-symbol">⌕</div><h2>ESPERANDO UNA SEED</h2><p>Escribe un número en la página de inicio para cargar una instalación.</p></div></div></div>
+        <div class="poi-legend">
+          <span><i class="legend-dot" style="--dot:var(--light)"></i>Light</span>
+          <span><i class="legend-dot" style="--dot:var(--heavy)"></i>Heavy</span>
+          <span><i class="legend-dot" style="--dot:var(--entrance)"></i>Entrance</span>
+          <span><i class="legend-dot" style="--dot:var(--poi-scp)"></i>Room SCP</span>
+          <span><i class="legend-dot" style="--dot:var(--poi-check)"></i>Checkpoint / Gate</span>
+          
+        </div>
+      </div>
+      <footer class="viewer-footer"><span id="connectionNote">CONECTORES: SE MUESTRAN LOS REALES CUANDO ESTÁN DISPONIBLES EN LA API.</span><span>By: <strong>iLxnOz</strong> · SCP-SL Fan Project</span></footer>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="file-drop" id="fileDrop">SUELTA AQUÍ LOS JSON DE SEEDDUMP</div>
+
+
+<script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
