@@ -1,122 +1,125 @@
 <div align="center">
 
-<img src="public/assets/images/Icono.png" width="96" alt="Icono de SCP-SL Map Viewer">
+<img src="docs/portada/portada.png" width="100%" alt="SCP-SL MAP VIEWER. ESCRIBE UNA SEED DE SCP: SECRET LABORATORY Y MIRA EL MAPA COMPLETO SIN ABRIR EL JUEGO.">
 
-# SCP-SL Map Viewer
+<br><br>
 
-**Escribe una seed de SCP: Secret Laboratory y mira el mapa completo, sin abrir el juego.**
+[![VERSIÓN](https://img.shields.io/github/v/release/SystemOz/SCP-SL-Map-Viewer?style=for-the-badge&label=VERSI%C3%93N&labelColor=0a1118&color=1d6a94&logo=github)](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest)
+[![PRUEBAS](https://img.shields.io/github/actions/workflow/status/SystemOz/SCP-SL-Map-Viewer/release.yml?branch=main&style=for-the-badge&label=PRUEBAS&labelColor=0a1118&logo=githubactions&logoColor=white)](https://github.com/SystemOz/SCP-SL-Map-Viewer/actions)
+[![DESCARGAS](https://img.shields.io/github/downloads/SystemOz/SCP-SL-Map-Viewer/total?style=for-the-badge&label=DESCARGAS&labelColor=0a1118&color=1d6a94)](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases)
+[![LICENCIA](https://img.shields.io/badge/LICENCIA-MIT-1d6a94?style=for-the-badge&labelColor=0a1118)](LICENSE)
 
-[![Versión](https://img.shields.io/github/v/release/SystemOz/SCP-SL-Map-Viewer?label=versi%C3%B3n&color=52c6bd)](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest)
-[![Pruebas](https://github.com/SystemOz/SCP-SL-Map-Viewer/actions/workflows/release.yml/badge.svg)](https://github.com/SystemOz/SCP-SL-Map-Viewer/actions)
-[![Descargas](https://img.shields.io/github/downloads/SystemOz/SCP-SL-Map-Viewer/total?label=descargas&color=8f8be8)](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases)
-[![Licencia](https://img.shields.io/badge/licencia-MIT-e2a45f)](LICENSE)
-
-### [⬇ Descargar la última versión](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip)
-
-<img src="docs/tres-zonas.png" alt="Light, Entrance y Heavy de la seed 231439928">
+<a href="https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip"><img src="docs/portada/boton.png" width="380" alt="DESCARGAR PARA WINDOWS"></a>
 
 </div>
 
-## Instalar
+<br>
 
-1. [Descarga el ZIP](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip) y descomprímelo.
-2. Abre **`start.bat`**. Si te falta [Node.js](https://nodejs.org), ofrece instalarlo.
-3. El visor se abre en tu navegador. Escribe una seed y listo.
+<img src="docs/portada/instalar.png" width="100%" alt="INSTALAR">
 
-En Linux o macOS, instala Node.js 20 o posterior y ejecuta `sh start.sh`.
+<img src="docs/portada/pasos.png" width="100%" alt="PASO 1: DESCARGA EL ZIP Y DESCOMPRÍMELO. PASO 2: ABRE START.BAT; SI TE FALTA NODE.JS, OFRECE INSTALARLO. PASO 3: ESCRIBE UNA SEED Y EL MAPA SE ABRE EN TU NAVEGADOR.">
 
-Después se actualiza solo cada vez que lo abres.
-
-## Qué puedes hacer
-
-- Ver cualquier seed con las salas, los giros y los nombres del mapa del juego.
-- Elegir la versión del juego y el evento: normal, Navidad o Halloween.
-- Buscar salas y ver sus coordenadas y conexiones.
-- Copiar el enlace de un mapa o guardarlo como PNG.
-
-| Una zona, con el detalle de cada sala | Toda la instalación conectada |
-| --- | --- |
-| ![Light Containment](docs/light.png) | ![Las tres zonas conectadas](docs/instalacion.png) |
-| **Inicio** | **Versiones del juego** |
-| ![Página de inicio](docs/inicio.png) | ![Panel de versiones](docs/versiones.png) |
-
-## Versiones del juego
-
-| Versión | Estado |
-| --- | --- |
-| 14.2.9 | ✓ Verificada |
-| 15.0.0 beta 2 | ✓ Verificada |
-
-**Verificada** significa que el mapa generado es idéntico al que construyó un servidor real con la misma seed. Las versiones nuevas llegan con las actualizaciones del visor.
-
-¿Ves algo distinto en el juego? [Avísalo aquí](https://github.com/SystemOz/SCP-SL-Map-Viewer/issues/new/choose) con la seed y una captura.
-
-<details>
-<summary><b>Añadir una versión del juego desde tu propio servidor</b></summary>
+🐧 **LINUX Y MACOS:** INSTALA [NODE.JS 20 O POSTERIOR](https://nodejs.org) Y EJECUTA `sh start.sh`.
 
 <br>
 
-Los layouts de cada versión están dentro del juego. El plugin SeedDump los exporta una vez y sirven para todas las seeds. Necesitas Windows y el [SDK de .NET](https://dotnet.microsoft.com/download).
+<img src="docs/portada/funciones.png" width="100%" alt="FUNCIONES">
 
-Ejecuta **`servidor-beta\servidor-beta.bat`** y usa sus opciones en orden:
-
-1. **Instalar la beta** en su propia carpeta, con SteamCMD.
-2. **Instalar SeedDump** en ella.
-3. **Iniciarla** y esperar a `Waiting for players`.
-
-Con el visor abierto, la versión aparece sola en unos segundos. Tu servidor estable no cambia: la beta usa otra carpeta y el puerto 7778. No elijas la beta en las propiedades de Steam, porque eso sí cambiaría tu servidor estable.
-
-Para exportar desde un servidor estable, ejecuta `plugin\SeedDump\instalar.bat`. Si alguien te pasa un `mapgen-raw-*.json`, arrástralo a la web.
-
-</details>
-
-<details>
-<summary><b>Ajustes y API</b></summary>
+<img src="docs/portada/tarjetas.png" width="100%" alt="MAPA FIEL, VARIAS VERSIONES DEL JUEGO, BUSCADOR DE SALAS, TODA LA INSTALACIÓN, ENLACES E IMÁGENES PNG, Y ACTUALIZACIÓN AUTOMÁTICA.">
 
 <br>
 
-`data/config.json` se crea la primera vez que abres el visor. Las actualizaciones no tocan la carpeta `data/`.
+<img src="docs/portada/capturas.png" width="100%" alt="CAPTURAS">
 
-| Ajuste | Para qué sirve |
-| --- | --- |
-| `instalarAppAutomaticamente` | Con `false`, avisa de las versiones nuevas y decides tú |
-| `actualizarPlantillas` | Buscar versiones del juego en GitHub |
-| `horasEntreComprobaciones` | Cada cuánto se buscan actualizaciones |
-| `carpetasVigiladas` | Carpetas extra con exportaciones de SeedDump |
+![LAS TRES ZONAS DE LA SEED 231439928](docs/tres-zonas.png)
 
-| Ruta | Respuesta |
-| --- | --- |
-| `GET /api/maps/805924316` | Mapa con la versión predeterminada |
-| `GET /api/maps/805924316?version=14.2.9&holiday=Christmas` | Versión y evento concretos |
-| `GET /api/versions` | Versiones instaladas y su verificación |
+| 🔎 DETALLE DE CADA SALA | 🗺️ TODA LA INSTALACIÓN |
+| :---: | :---: |
+| ![LIGHT CONTAINMENT](docs/light.png) | ![LAS TRES ZONAS CONECTADAS](docs/instalacion.png) |
+| 🏠 **INICIO** | 🔄 **VERSIONES DEL JUEGO** |
+| ![PÁGINA DE INICIO](docs/inicio.png) | ![PANEL DE VERSIONES](docs/versiones.png) |
 
-El visor solo acepta conexiones de tu PC. Para abrirlo a tu red, define `HOST=0.0.0.0`. El puerto se cambia con `PORT`.
+<br>
+
+<img src="docs/portada/versiones.png" width="100%" alt="VERSIONES DEL JUEGO">
+
+| VERSIÓN | CANAL | ESTADO |
+| :--- | :--- | :--- |
+| **14.2.9** | ESTABLE | ✅ VERIFICADA |
+| **15.0.0 BETA 2** | BETA PÚBLICA | ✅ VERIFICADA |
+
+**VERIFICADA:** EL MAPA GENERADO ES IDÉNTICO AL QUE CONSTRUYÓ UN SERVIDOR REAL CON LA MISMA SEED.
+
+🐞 ¿VES ALGO DISTINTO EN EL JUEGO? [REPÓRTALO AQUÍ](https://github.com/SystemOz/SCP-SL-Map-Viewer/issues/new/choose) CON LA SEED Y UNA CAPTURA.
+
+<br>
+
+<img src="docs/portada/avanzado.png" width="100%" alt="AVANZADO">
+
+<details>
+<summary>🖥️ <b>AÑADIR UNA VERSIÓN DEL JUEGO DESDE TU SERVIDOR</b></summary>
+
+<br>
+
+EL PLUGIN SEEDDUMP EXPORTA LOS LAYOUTS DEL JUEGO UNA VEZ Y SIRVEN PARA TODAS LAS SEEDS. NECESITAS WINDOWS Y EL [SDK DE .NET](https://dotnet.microsoft.com/download).
+
+EJECUTA `servidor-beta\servidor-beta.bat` Y USA SUS OPCIONES EN ORDEN:
+
+1. **INSTALAR LA BETA** EN SU PROPIA CARPETA, CON STEAMCMD.
+2. **INSTALAR SEEDDUMP** EN ELLA.
+3. **INICIARLA** Y ESPERAR A `Waiting for players`.
+
+CON EL VISOR ABIERTO, LA VERSIÓN APARECE SOLA EN UNOS SEGUNDOS.
+
+> ⚠️ NO ELIJAS LA BETA EN LAS PROPIEDADES DE STEAM: CAMBIARÍA TU SERVIDOR ESTABLE. EL ASISTENTE USA OTRA CARPETA Y EL PUERTO 7778.
+
+PARA EXPORTAR DESDE UN SERVIDOR ESTABLE, EJECUTA `plugin\SeedDump\instalar.bat`. SI ALGUIEN TE PASA UN `mapgen-raw-*.json`, ARRÁSTRALO A LA WEB.
 
 </details>
 
 <details>
-<summary><b>Estructura del proyecto</b></summary>
+<summary>⚙️ <b>AJUSTES</b></summary>
 
-```text
-api/engine/      Generador de mapas
-api/templates/   Layouts de cada versión del juego
-api/snapshots/   Mapas reales para comprobarlos
-api/services/    Mapas, verificación y actualizaciones
-public/          Web
-plugin/SeedDump/ Plugin de LabAPI que exporta los layouts
-servidor-beta/   Asistente para un servidor beta separado
-scripts/         Arranque y publicación
-tests/           Pruebas (npm test)
-```
+<br>
 
-Para publicar una versión nueva, ejecuta `publicar.bat` y sube los cambios.
+ESTÁN EN `data/config.json`, QUE SE CREA AL ABRIR EL VISOR. LAS ACTUALIZACIONES NO TOCAN LA CARPETA `data/`.
+
+| AJUSTE | PARA QUÉ SIRVE |
+| :--- | :--- |
+| `instalarAppAutomaticamente` | CON `false`, AVISA DE LAS VERSIONES NUEVAS Y DECIDES TÚ |
+| `actualizarPlantillas` | BUSCAR VERSIONES DEL JUEGO EN GITHUB |
+| `horasEntreComprobaciones` | CADA CUÁNTO SE BUSCAN ACTUALIZACIONES |
+| `carpetasVigiladas` | CARPETAS EXTRA CON EXPORTACIONES DE SEEDDUMP |
+
+EL VISOR SOLO ACEPTA CONEXIONES DE TU PC. PARA ABRIRLO A TU RED, DEFINE `HOST=0.0.0.0`. EL PUERTO SE CAMBIA CON `PORT`.
 
 </details>
 
-## Créditos
+<details>
+<summary>🔌 <b>API LOCAL</b></summary>
 
-Creado por **iLxnOz** ([SystemOz](https://github.com/SystemOz)).
+<br>
 
-El generador y el plugin parten del trabajo de [kldhsh123](https://github.com/kldhsh123). Los detalles y las licencias están en [NOTICE.md](NOTICE.md).
+| RUTA | RESPUESTA |
+| :--- | :--- |
+| `GET /api/maps/805924316` | MAPA CON LA VERSIÓN PREDETERMINADA |
+| `GET /api/maps/805924316?version=14.2.9&holiday=Christmas` | VERSIÓN Y EVENTO CONCRETOS |
+| `GET /api/versions` | VERSIONES INSTALADAS Y SU VERIFICACIÓN |
 
-SCP: Secret Laboratory pertenece a Northwood Studios. Este proyecto no es oficial.
+</details>
+
+<br>
+
+<img src="docs/portada/derechos.png" width="100%" alt="CRÉDITOS Y DERECHOS">
+
+**COPYRIGHT © 2026 ILXNOZ ([SYSTEMOZ](https://github.com/SystemOz)).** CÓDIGO PROPIO BAJO LICENCIA [MIT](LICENSE).
+
+| COMPONENTE | TITULAR | LICENCIA |
+| :--- | :--- | :--- |
+| **SCP-SL MAP VIEWER** | © 2026 ILXNOZ | [MIT](LICENSE) |
+| **[SCPSL-MAP-SEED](https://github.com/kldhsh123/scpsl-map-seed)** · GENERADOR DE MAPAS | © 2026 KLDHSH123 | [APACHE-2.0](api/engine/LICENSE) |
+| **[SCPSL_TEMPLATE_EXPORT](https://github.com/kldhsh123/SCPSL_Template_export)** · BASE DE SEEDDUMP | © 2026 KLDHSH123 | [GPL-3.0](plugin/SeedDump/LICENSE) |
+
+LOS COMPONENTES DE TERCEROS FUERON MODIFICADOS PARA ESTE PROYECTO. EL DETALLE ESTÁ EN [NOTICE.md](NOTICE.md).
+
+SCP: SECRET LABORATORY ES PROPIEDAD DE NORTHWOOD STUDIOS. PROYECTO DE LA COMUNIDAD, NO OFICIAL Y SIN AFILIACIÓN CON NORTHWOOD STUDIOS.

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 kldhsh123. Licencia GPL-3.0 (ver LICENSE).
+// Archivo modificado por iLxnOz en 2026.
 using System;
 using System.Collections;
 using System.Collections.Generic;

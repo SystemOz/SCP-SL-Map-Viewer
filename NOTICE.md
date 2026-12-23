@@ -1,10 +1,34 @@
-# Avisos de terceros
+# CRÉDITOS Y DERECHOS
 
-La licencia MIT de este repositorio cubre el código propio de iLxnOz. Estas partes tienen la suya:
+## SCP-SL MAP VIEWER
 
-| Parte | Origen | Licencia |
-| --- | --- | --- |
-| `api/engine/` y `api/templates/14.2.9.json` | [scpsl-map-seed](https://github.com/kldhsh123/scpsl-map-seed) de kldhsh123, con los cambios descritos en [CAMBIOS.md](api/engine/CAMBIOS.md) | Apache-2.0 ([texto](api/engine/LICENSE)) |
-| `plugin/SeedDump/` | Basado en [SCPSL_Template_export](https://github.com/kldhsh123/SCPSL_Template_export) de kldhsh123, modificado por iLxnOz | GPL-3.0 ([texto](plugin/SeedDump/LICENSE)) |
+COPYRIGHT © 2026 ILXNOZ ([SYSTEMOZ](https://github.com/SystemOz)). LICENCIA [MIT](LICENSE).
 
-SCP: Secret Laboratory, sus datos de mapas y el aspecto de sus salas pertenecen a Northwood Studios. Este proyecto no es oficial ni está afiliado a Northwood Studios.
+LA LICENCIA MIT CUBRE EL CÓDIGO PROPIO DE ILXNOZ: LA WEB, LA API, EL ACTUALIZADOR, LAS HERRAMIENTAS Y LA DOCUMENTACIÓN. LOS COMPONENTES SIGUIENTES CONSERVAN SU PROPIA LICENCIA.
+
+## COMPONENTES DE TERCEROS
+
+### SCPSL-MAP-SEED
+
+- **AUTOR:** COPYRIGHT © 2026 [KLDHSH123](https://github.com/kldhsh123)
+- **ORIGEN:** [github.com/kldhsh123/scpsl-map-seed](https://github.com/kldhsh123/scpsl-map-seed)
+- **LICENCIA:** [APACHE-2.0](api/engine/LICENSE)
+- **UBICACIÓN:** `api/engine/` Y `api/templates/14.2.9.json`
+- **MODIFICACIONES:** REALIZADAS POR ILXNOZ Y DESCRITAS EN [CAMBIOS.md](api/engine/CAMBIOS.md)
+
+### SCPSL_TEMPLATE_EXPORT
+
+- **AUTOR:** COPYRIGHT © 2026 [KLDHSH123](https://github.com/kldhsh123)
+- **ORIGEN:** [github.com/kldhsh123/SCPSL_Template_export](https://github.com/kldhsh123/SCPSL_Template_export)
+- **LICENCIA:** [GPL-3.0](plugin/SeedDump/LICENSE)
+- **UBICACIÓN:** `plugin/SeedDump/`
+- **MODIFICACIONES:** COMPATIBILIDAD CON LA 15.0 Y PLUGIN SEEDDUMP 2, POR ILXNOZ. TODA LA CARPETA SE DISTRIBUYE BAJO GPL-3.0
+
+### DISEÑO DE LA PORTADA
+
+- **FUENTE:** [CHAKRA PETCH](https://fonts.google.com/specimen/Chakra+Petch), DE CADSON DEMAK, LICENCIA SIL OFL 1.1
+- **ICONOS:** [LUCIDE](https://lucide.dev), DE SUS COLABORADORES, LICENCIA ISC
+
+## MARCAS Y CONTENIDO DEL JUEGO
+
+SCP: SECRET LABORATORY, SU NOMBRE, SUS DATOS DE MAPAS Y EL DISEÑO DE SUS SALAS PERTENECEN A NORTHWOOD STUDIOS. ESTE PROYECTO DE LA COMUNIDAD NO ES OFICIAL NI ESTÁ AFILIADO O RESPALDADO POR NORTHWOOD STUDIOS.

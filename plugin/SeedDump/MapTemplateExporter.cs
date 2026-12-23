@@ -1,3 +1,5 @@
+// Copyright (c) 2026 kldhsh123. Licencia GPL-3.0 (ver LICENSE).
+// Archivo modificado por iLxnOz en 2026.
 // Basado en SCPSL_Template_export 1.0.0 de kldhsh123 (GPL-3.0).
 // Cambios para SCP:SL 15.0: salas sin cuadrícula (MainCoords nulo), generadores desconocidos,
 // y la plantilla se guarda aunque falle el volcado de la seed.

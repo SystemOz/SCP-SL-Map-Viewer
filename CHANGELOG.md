@@ -1,5 +1,11 @@
 # Cambios
 
+## 2.2.1
+
+- Portada nueva del proyecto en GitHub.
+- Créditos, licencias y derechos de cada componente, detallados en `NOTICE.md`.
+- Notas de versión más claras en cada release.
+
 ## 2.2.0
 
 - El visor se actualiza solo desde GitHub al abrirlo.

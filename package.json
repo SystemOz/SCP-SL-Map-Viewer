@@ -1,6 +1,6 @@
 {
   "name": "scp-sl-map-viewer",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
   "description": "SCP:SL Seed Map Viewer local: varias versiones del juego, actualización automática y API Express.",
   "author": "iLxnOz",

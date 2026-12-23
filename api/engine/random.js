@@ -1,3 +1,4 @@
+// Copyright (c) 2026 kldhsh123. Licencia Apache-2.0 (ver LICENSE).
 const MAX_SEED = 2_147_483_647;
 
 export function normalizeSeed(seed) {

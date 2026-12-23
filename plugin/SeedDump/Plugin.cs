@@ -1,3 +1,4 @@
+// Copyright (c) 2026 iLxnOz. Licencia GPL-3.0 (ver LICENSE).
 using System;
 using System.IO;
 using LabApi.Events.Handlers;

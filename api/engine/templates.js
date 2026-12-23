@@ -1,4 +1,5 @@
-// Adaptado de scpsl-map-seed (Apache-2.0). Ver CAMBIOS.md.
+// Copyright (c) 2026 kldhsh123. Licencia Apache-2.0 (ver LICENSE).
+// Archivo modificado por iLxnOz. Cambios en CAMBIOS.md.
 import { MapGenerationError } from './errors.js';
 
 // Convert all seed-independent template work into compact lookup tables once.

@@ -1,6 +1,6 @@
 # Al subir cambios a main: ejecuta las pruebas y, si "version" de package.json
 # es nueva, publica la release que descargan los usuarios.
-name: Pruebas y release
+name: PRUEBAS Y RELEASE
 on:
   push:
     branches: [main]

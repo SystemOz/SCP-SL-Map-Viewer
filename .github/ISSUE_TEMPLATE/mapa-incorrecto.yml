@@ -1,16 +1,16 @@
-name: El mapa no coincide con el juego
-description: Una sala, un nombre o un giro sale distinto
+name: EL MAPA NO COINCIDE CON EL JUEGO
+description: UNA SALA, UN NOMBRE O UN GIRO SALE DISTINTO
 labels: [bug]
 body:
   - type: input
     id: seed
-    attributes: { label: Seed }
+    attributes: { label: SEED }
     validations: { required: true }
   - type: input
     id: version
-    attributes: { label: Versión del juego, placeholder: 14.2.9 }
+    attributes: { label: VERSIÓN DEL JUEGO, placeholder: 14.2.9 }
     validations: { required: true }
   - type: textarea
     id: capturas
-    attributes: { label: Capturas, description: Una del juego y otra del visor }
+    attributes: { label: CAPTURAS, description: UNA DEL JUEGO Y OTRA DEL VISOR }
     validations: { required: true }
