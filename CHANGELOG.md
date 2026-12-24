@@ -1,5 +1,10 @@
 # Cambios
 
+## 2.3.0
+
+- Versión web: se usa en el navegador, sin descargar nada.
+- Programa para Windows en un solo archivo `.exe`.
+
 ## 2.2.2
 
 - Descarga más ligera: solo incluye el visor.

@@ -33,7 +33,7 @@ app.use((error, req, res, next) => {
 app.use(express.static(publicDir, { extensions: ['html'], setHeaders: res => res.set('Cache-Control', 'no-cache') }));
 
 // Conserva la URL utilizada por versiones antiguas del proyecto.
-app.get('*', (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+app.get('*', (_req, res) => res.redirect('/'));
 
 function listen(port, attempts) {
   const server = app.listen(port, HOST, () => {

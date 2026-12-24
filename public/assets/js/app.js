@@ -479,7 +479,7 @@ import { exportPng } from './export-image.js';
       if(!textureFiles.has(`${dir}/${name}.png`)) name=prefix+(r.shape==='Endroom'?'_LargeEnd':'_Straight');
     }
     if(!textureFiles.has(`${dir}/${name}.png`))return null;
-    return {path:`/assets/textures/${dir}/${name}.png`,name};
+    return {path:`assets/textures/${dir}/${name}.png`,name};
   }
   function shapeForRoom(r,cell,origin,paired){
     const c=mapCenter(r,origin,cell), selected=selectedIndex===r._id;

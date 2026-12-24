@@ -1,5 +1,6 @@
 // Copyright (c) 2026 kldhsh123. Licencia Apache-2.0 (ver LICENSE).
 // Archivo modificado por iLxnOz. Cambios en CAMBIOS.md.
+import { decodeBase64 } from './base64.js';
 import { MapGenerationError } from './errors.js';
 
 // Convert all seed-independent template work into compact lookup tables once.
@@ -57,7 +58,7 @@ export function compileTemplate(template) {
 
 function compileAtlas(atlas, pairs) {
   if (atlas.cells) return atlas;
-  const bytes = Buffer.from(atlas.rgbaBase64, 'base64');
+  const bytes = decodeBase64(atlas.rgbaBase64);
   const result = [];
   let step = 1;
   let startX = 0;
@@ -126,7 +127,7 @@ export function validateTemplate(template, version = '<unknown>') {
     }
     for (const atlas of generator.atlases ?? []) {
       if (Array.isArray(atlas.cells)) continue;
-      const bytes = Buffer.from(atlas.rgbaBase64, 'base64');
+      const bytes = decodeBase64(atlas.rgbaBase64);
       if (bytes.length !== atlas.width * atlas.height * 4) {
         throw new MapGenerationError(`Invalid atlas pixels: ${atlas.name}`, { version, generator: generator.index });
       }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { DATA_DIR, ROOT } from '../config.js';
 import { generateFromTemplate } from '../engine/generator.js';
 import { compileTemplate, validateTemplate } from '../engine/templates.js';
+import { nameOf } from './map-payload.js';
 import { compareVersions, isPrerelease, safeToken } from '../utils/versions.js';
 
 const BUNDLED_DIR = path.join(ROOT, 'api', 'templates');
@@ -18,7 +19,6 @@ const snapshots = new Map(); // versión -> Map(clave -> snapshot)
 const listeners = new Set();
 
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
-export const nameOf = value => (value && typeof value === 'object' ? value.name : value);
 
 export const isTemplate = doc => Boolean(doc && doc.game?.version && Array.isArray(doc.generators) && Array.isArray(doc.roomTemplates));
 export const isSnapshot = doc => Boolean(doc && doc.game?.version && doc.seed && Array.isArray(doc.rooms));

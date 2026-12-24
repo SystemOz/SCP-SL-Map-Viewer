@@ -1,6 +1,7 @@
 // Copyright (c) 2026 kldhsh123. Licencia Apache-2.0 (ver LICENSE).
 // Archivo modificado por iLxnOz. Cambios en CAMBIOS.md.
 import { DotNetRandom, normalizeSeed } from './random.js';
+import { decodeBase64 } from './base64.js';
 import { MapGenerationError } from './errors.js';
 
 const HOLIDAYS = Object.freeze({ None: 0, Christmas: 1, Halloween: 2, AprilFools: 3 });
@@ -208,7 +209,7 @@ function interpretAtlas(atlas, random, pairs) {
       _candidateKey: cell.candidateKey ?? `${enumValue(cell.roomShape)}:${cell.specificRooms.map(enumValue).join(',')}`
     }));
   }
-  const bytes = Buffer.from(atlas.rgbaBase64, 'base64');
+  const bytes = decodeBase64(atlas.rgbaBase64);
   const result = [];
   let step = 1;
   let startX = 0;

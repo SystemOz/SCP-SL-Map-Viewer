@@ -1,19 +1,20 @@
-# Al subir cambios a main: ejecuta las pruebas y, si "version" de package.json
-# es nueva, publica la release que descargan los usuarios.
+# En cada cambio: pruebas y .exe comprobado en Windows.
+# Al llegar a main: actualiza la web y, si "version" de package.json es nueva, publica la release.
 name: PRUEBAS Y RELEASE
 on:
   push:
-    branches: [main]
+    branches: [main, 'version-*']
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
 
 jobs:
-  publicar:
+  compilar:
+    name: PRUEBAS Y COMPILACIÓN
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -22,20 +23,98 @@ jobs:
           node-version: 22
       - run: npm ci --omit=dev
       - run: npm test
-      - name: Crear la release
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Web, ZIP y .exe
         run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "La v$VERSION ya está publicada."
-            exit 0
-          fi
-          node .github/notas.mjs "$VERSION" > /tmp/notas.md
           NOMBRE=SCP-SL-Map-Viewer
-          mkdir -p "/tmp/zip/$NOMBRE"
+          mkdir -p salida "/tmp/zip/$NOMBRE"
           git archive HEAD | tar -x -C "/tmp/zip/$NOMBRE"
           cp -r node_modules "/tmp/zip/$NOMBRE/"
-          (cd /tmp/zip && zip -qr "/tmp/$NOMBRE.zip" "$NOMBRE")
-          gh release create "v$VERSION" "/tmp/$NOMBRE.zip" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file /tmp/notas.md
+          (cd /tmp/zip && zip -qr "$GITHUB_WORKSPACE/salida/$NOMBRE.zip" "$NOMBRE")
+          npm install --no-save --ignore-scripts resedit@3.1.1
+          node .github/compilar.mjs web sitio
+          node .github/compilar.mjs exe "salida/$NOMBRE.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: descargas
+          path: salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: sitio
+
+  windows:
+    name: PROBAR EL .EXE EN WINDOWS
+    needs: compilar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: descargas
+      - shell: pwsh
+        env:
+          NO_OPEN: 1
+          PORT: 3055
+        run: |
+          (Get-Item SCP-SL-Map-Viewer.exe).VersionInfo | Format-List ProductName, ProductVersion, CompanyName
+          $p = Start-Process ./SCP-SL-Map-Viewer.exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Start-Sleep 5
+          Get-Content out.txt, err.txt
+          foreach ($ruta in '', 'web-api.js', 'motor/info.js', 'assets/js/app.js', 'licencias/NOTICE.txt', 'licencias/NODE.txt') {
+            $r = Invoke-WebRequest "http://localhost:3055/$ruta"
+            "$($r.StatusCode) /$ruta $($r.RawContentLength)"
+            if ($r.StatusCode -ne 200 -or $r.RawContentLength -lt 300) { throw "Falla /$ruta" }
+          }
+          Stop-Process $p
+
+  web:
+    name: PUBLICAR LA WEB
+    needs: windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: sitio
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - uses: actions/deploy-pages@v4
+
+  release:
+    name: PUBLICAR LA RELEASE
+    needs: windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: descargas
+          path: salida
+      - id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "numero=$VERSION" >> "$GITHUB_OUTPUT"
+          gh release view "v$VERSION" >/dev/null 2>&1 && echo "nueva=no" >> "$GITHUB_OUTPUT" || echo "nueva=si" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@v2
+        if: steps.version.outputs.nueva == 'si'
+        with:
+          subject-path: salida/*
+      - if: steps.version.outputs.nueva == 'si'
+        env:
+          VERSION: ${{ steps.version.outputs.numero }}
+        run: |
+          node .github/notas.mjs "$VERSION" > /tmp/notas.md
+          gh release create "v$VERSION" salida/* --target "$GITHUB_SHA" --title "v$VERSION" --notes-file /tmp/notas.md
