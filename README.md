@@ -9,7 +9,8 @@
 [![DESCARGAS](https://img.shields.io/github/downloads/SystemOz/SCP-SL-Map-Viewer/total?style=for-the-badge&label=DESCARGAS&labelColor=0a1118&color=1d6a94)](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases)
 [![LICENCIA](https://img.shields.io/badge/LICENCIA-MIT-1d6a94?style=for-the-badge&labelColor=0a1118)](LICENSE)
 
-<a href="https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip"><img src="docs/portada/boton.png" width="380" alt="DESCARGAR PARA WINDOWS"></a>
+<a href="https://systemoz.github.io/SCP-SL-Map-Viewer/"><img src="docs/portada/boton-web.png" width="400" alt="USAR EN LA WEB"></a>
+<a href="https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.exe"><img src="docs/portada/boton-exe.png" width="400" alt="DESCARGAR EL .EXE PARA WINDOWS"></a>
 
 </div>
 
@@ -17,9 +18,17 @@
 
 <img src="docs/portada/instalar.png" width="100%" alt="INSTALAR">
 
-<img src="docs/portada/pasos.png" width="100%" alt="PASO 1: DESCARGA EL ZIP Y DESCOMPRÍMELO. PASO 2: ABRE START.BAT; SI TE FALTA NODE.JS, OFRECE INSTALARLO. PASO 3: ESCRIBE UNA SEED Y EL MAPA SE ABRE EN TU NAVEGADOR.">
+<img src="docs/portada/pasos.png" width="100%" alt="EN LA WEB: SIN DESCARGAR NADA. EN WINDOWS: UN SOLO ARCHIVO .EXE. CÓDIGO COMPLETO: ZIP CON START.BAT, SE ACTUALIZA SOLO.">
 
-🐧 **LINUX Y MACOS:** INSTALA [NODE.JS 20 O POSTERIOR](https://nodejs.org) Y EJECUTA `sh start.sh`.
+| OPCIÓN | CÓMO SE USA |
+| :--- | :--- |
+| 🌐 **WEB** | ABRE **[EL VISOR](https://systemoz.github.io/SCP-SL-Map-Viewer/)** EN CUALQUIER PC O MÓVIL |
+| 🪟 **.EXE** | DESCARGA **[SCP-SL-Map-Viewer.exe](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.exe)** Y ÁBRELO |
+| 📦 **ZIP** | DESCARGA **[SCP-SL-Map-Viewer.zip](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip)**, DESCOMPRÍMELO Y ABRE `start.bat` |
+
+🛡️ **AVISO DE WINDOWS:** EL .EXE AÚN NO TIENE FIRMA DE PAGO, ASÍ QUE WINDOWS PUEDE AVISAR LA PRIMERA VEZ. SE COMPILA EN GITHUB A PARTIR DE ESTE CÓDIGO Y PUEDES COMPROBAR SU ORIGEN CON `gh attestation verify SCP-SL-Map-Viewer.exe --repo SystemOz/SCP-SL-Map-Viewer`. SI PREFIERES NO USARLO, TIENES LA WEB.
+
+🐧 **LINUX Y MACOS:** USA LA WEB, O EL ZIP CON [NODE.JS 20 O POSTERIOR](https://nodejs.org) Y `sh start.sh`.
 
 <br>
 
@@ -61,7 +70,7 @@
 
 <br>
 
-ESTÁN EN `data/config.json`, QUE SE CREA AL ABRIR EL VISOR. LAS ACTUALIZACIONES NO TOCAN LA CARPETA `data/`.
+SON PARA LA VERSIÓN ZIP. ESTÁN EN `data/config.json`, QUE SE CREA AL ABRIR EL VISOR. LAS ACTUALIZACIONES NO TOCAN LA CARPETA `data/`.
 
 | AJUSTE | PARA QUÉ SIRVE |
 | :--- | :--- |
@@ -77,6 +86,8 @@ EL VISOR SOLO ACEPTA CONEXIONES DE TU PC. PARA ABRIRLO A TU RED, DEFINE `HOST=0.
 <summary>🔌 <b>API LOCAL</b></summary>
 
 <br>
+
+DISPONIBLE EN LA VERSIÓN ZIP.
 
 | RUTA | RESPUESTA |
 | :--- | :--- |
@@ -97,6 +108,6 @@ EL VISOR SOLO ACEPTA CONEXIONES DE TU PC. PARA ABRIRLO A TU RED, DEFINE `HOST=0.
 | **SCP-SL MAP VIEWER** | © 2026 ILXNOZ | [MIT](LICENSE) |
 | **[SCPSL-MAP-SEED](https://github.com/kldhsh123/scpsl-map-seed)** · GENERADOR DE MAPAS | © 2026 KLDHSH123 | [APACHE-2.0](api/engine/LICENSE) |
 
-EL GENERADOR FUE MODIFICADO PARA ESTE PROYECTO. EL DETALLE ESTÁ EN [NOTICE.md](NOTICE.md).
+EL GENERADOR FUE MODIFICADO PARA ESTE PROYECTO. LA LICENCIA MIT NO CUBRE EL CONTENIDO DEL JUEGO. EL DETALLE ESTÁ EN [NOTICE.md](NOTICE.md).
 
 SCP: SECRET LABORATORY ES PROPIEDAD DE NORTHWOOD STUDIOS. PROYECTO DE LA COMUNIDAD, NO OFICIAL Y SIN AFILIACIÓN CON NORTHWOOD STUDIOS.

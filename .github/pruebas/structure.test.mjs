@@ -21,7 +21,7 @@ test('El HTML referencia CSS y JavaScript externos', () => {
 test('La demo, el mapa y el icono mantienen rutas correctas', () => {
   const js = read('public/assets/js/app.js');
   assert.match(js, /DEMO_SEEDS/);
-  assert.match(js, /\/assets\/textures\//);
+  assert.match(js, /assets\/textures\//);
   assert.ok(fs.existsSync(path.join(root, 'public/assets/images/Icono.png')));
   assert.ok(fs.existsSync(path.join(root, 'public/assets/textures/Heavy/HCZ_Crossing.png')));
 });

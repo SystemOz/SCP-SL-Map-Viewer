@@ -63,6 +63,8 @@ export function createVersions({ toast, onChange }) {
   function appSection() {
     const app = data.updates?.app;
     if (!app) return '<p class="ver-muted">INICIA EL SERVIDOR LOCAL PARA VER LAS ACTUALIZACIONES.</p>';
+    if (data.updates.modo === 'web') return `<div class="ver-app"><strong>MAP VIEWER ${esc(app.version)} · WEB</strong><p>Siempre usas la última versión. También puedes <a href="https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest" target="_blank" rel="noopener">descargarlo</a>. <a href="licencias/NOTICE.txt" target="_blank">Licencias</a>.</p></div>`;
+    if (data.updates.modo === 'exe') return `<div class="ver-app"><strong>MAP VIEWER ${esc(app.version)} · EXE</strong><p>${app.available ? `Hay una versión nueva: <b>${esc(app.latest)}</b>. <a href="https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest" target="_blank" rel="noopener">Descargarla</a>.` : app.error ? 'No se pudo buscar actualizaciones.' : 'Tienes la última versión.'} <a href="licencias/NOTICE.txt" target="_blank">Licencias</a>.</p></div>`;
     let text;
     if (app.available) text = `Hay una versión nueva: <b>${esc(app.latest)}</b>.`;
     else if (app.error) text = `No se pudo comprobar: ${esc(app.error)}`;

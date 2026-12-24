@@ -1,12 +1,12 @@
 // Texto de cada release de GitHub.
 const version = process.argv[2];
 const web = 'https://github.com/SystemOz/SCP-SL-Map-Viewer';
+const files = `${web}/releases/download/v${version}`;
 
 console.log(`<img src="${web}/raw/main/docs/portada/portada.png" width="100%" alt="SCP-SL MAP VIEWER">
 
 ## 📦 INSTALAR
 
-1. DESCARGA **[SCP-SL-Map-Viewer.zip](${web}/releases/download/v${version}/SCP-SL-Map-Viewer.zip)** Y DESCOMPRÍMELO.
-2. ABRE \`start.bat\`.
-
-🔄 SI YA LO TIENES, SE ACTUALIZA SOLO AL ABRIRLO.`);
+- 🌐 **WEB:** [ABRE EL VISOR](https://systemoz.github.io/SCP-SL-Map-Viewer/) SIN DESCARGAR NADA.
+- 🪟 **WINDOWS:** DESCARGA [SCP-SL-Map-Viewer.exe](${files}/SCP-SL-Map-Viewer.exe) Y ÁBRELO.
+- 📦 **ZIP:** DESCARGA [SCP-SL-Map-Viewer.zip](${files}/SCP-SL-Map-Viewer.zip), DESCOMPRÍMELO Y ABRE \`start.bat\`. SE ACTUALIZA SOLO.`);
