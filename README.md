@@ -26,9 +26,9 @@
 | 🪟 **.EXE** | DESCARGA **[SCP-SL-Map-Viewer.exe](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.exe)** Y ÁBRELO |
 | 📦 **ZIP** | DESCARGA **[SCP-SL-Map-Viewer.zip](https://github.com/SystemOz/SCP-SL-Map-Viewer/releases/latest/download/SCP-SL-Map-Viewer.zip)**, DESCOMPRÍMELO Y ABRE `start.bat` |
 
-🛡️ **AVISO DE WINDOWS:** EL .EXE AÚN NO TIENE FIRMA DE PAGO, ASÍ QUE WINDOWS PUEDE AVISAR LA PRIMERA VEZ. SE COMPILA EN GITHUB A PARTIR DE ESTE CÓDIGO Y PUEDES COMPROBAR SU ORIGEN CON `gh attestation verify SCP-SL-Map-Viewer.exe --repo SystemOz/SCP-SL-Map-Viewer`. SI PREFIERES NO USARLO, TIENES LA WEB.
+🛡️ **AVISO DE WINDOWS:** EL .EXE NO TIENE FIRMA DE PAGO, ASÍ QUE WINDOWS PUEDE TOMARLO COMO UN EJECUTABLE MALICIOSO O DESCONOCIDO. SE COMPILA EN GITHUB A PARTIR DE ESTE CÓDIGO Y PUEDES COMPROBAR SU ORIGEN CON `gh attestation verify SCP-SL-Map-Viewer.exe --repo SystemOz/SCP-SL-Map-Viewer`. SI PREFIERES NO USARLO, TIENES LA WEB.
 
-🐧 **LINUX Y MACOS:** USA LA WEB, O EL ZIP CON [NODE.JS 20 O POSTERIOR](https://nodejs.org) Y `sh start.sh`.
+🐧 **LINUX Y MacOS:** USA LA WEB, O EL ZIP CON [NODE.JS 20 O POSTERIOR](https://nodejs.org) Y `sh start.sh`.
 
 <br>
 
