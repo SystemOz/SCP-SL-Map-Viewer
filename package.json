@@ -1,6 +1,6 @@
 {
   "name": "scp-sl-map-viewer",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "type": "module",
   "description": "SCP:SL Seed Map Viewer local: varias versiones del juego, actualización automática y API Express.",
   "author": "iLxnOz",
@@ -12,8 +12,7 @@
     "start": "node scripts/launcher.mjs",
     "server": "node api/server.js",
     "dev": "node --watch api/server.js",
-    "test": "node --test tests/*.test.mjs",
-    "publicar": "node scripts/publicar.mjs"
+    "test": "node --test .github/pruebas/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

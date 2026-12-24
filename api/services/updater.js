@@ -11,7 +11,9 @@ const RAW = process.env.SCPSL_RAW_BASE || 'https://raw.githubusercontent.com';
 const API = process.env.SCPSL_GITHUB_API || 'https://api.github.com';
 export const RESTART_CODE = 75;
 // Solo se reemplaza el programa. data/ (plantillas, volcados, config) nunca se toca.
-const MANAGED = ['api', 'public', 'plugin', 'servidor-beta', 'scripts', 'tests', 'package.json', 'package-lock.json', 'docs', 'README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE.md'];
+const MANAGED = ['api', 'public', 'scripts', 'package.json', 'package-lock.json', 'LICENSE', 'NOTICE.md'];
+// Restos de la 2.2.0 y la 2.2.1 que el visor no usa.
+const RETIRED = ['README.md', 'plugin', 'servidor-beta', 'tests', 'docs', '.github', 'publicar.bat', 'CHANGELOG.md', 'scripts/publicar.mjs', 'scripts/notas.mjs'];
 // Quien edita el proyecto trabaja en un clon de Git: ahí nunca se sobrescribe nada.
 const IS_CLONE = fs.existsSync(path.join(ROOT, '.git'));
 
@@ -195,6 +197,7 @@ export function checkAll(config) {
 }
 
 export function startUpdater(config) {
+  if (!IS_CLONE) for (const item of RETIRED) fs.rmSync(path.join(ROOT, item), { recursive: true, force: true });
   const extra = Array.isArray(config.carpetasVigiladas) ? config.carpetasVigiladas.filter(f => typeof f === 'string' && f) : [];
   state.watchFolders = process.env.SCPSL_WATCH_DIR ? [path.resolve(process.env.SCPSL_WATCH_DIR)] : [...defaultWatchFolders(), ...extra];
   state.app.repo = resolveRepo(config);

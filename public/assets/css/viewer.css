@@ -18,7 +18,6 @@
 .room-entry.selected{background:#183434;border-color:#3c7167}
 .room-entry .room-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:8px;background:#15202a;border:1px solid #2d3f4e;font-size:12px;color:#d6e3ee;flex:0 0 22px}
 .room-entry small{margin-left:auto;min-width:24px;text-align:center;padding:2px 6px;border-radius:999px;background:#18232d;border:1px solid #2c3a47;color:#90a3b4;font-size:9px;font-weight:800}
-.import-panel{border-style:solid;border-color:#223242;border-radius:12px}
 .map-toolbar{gap:10px}
 .workspace{overflow:auto;scrollbar-width:none;cursor:grab}
 .workspace::-webkit-scrollbar{display:none}

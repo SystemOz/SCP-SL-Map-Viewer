@@ -331,7 +331,7 @@ import { exportPng } from './export-image.js';
     } catch (error) {
       if (id!==requestId) return;
       currentMap=null;$('sourceLabel').textContent='SIN DATOS';$('topMeta').textContent='No disponible';
-      $('mapArea').innerHTML=`<div class="empty-state"><div class="empty-box"><div class="empty-symbol">!</div><h2>NO SE PUDO CARGAR LA SEED</h2><p>${esc(error.message || 'Error desconocido.')}<br><br>Prueba de nuevo, selecciona una seed de ejemplo o importa un JSON de SeedDump.</p><button class="small-button" id="retrySeed" style="margin-top:15px">REINTENTAR</button></div></div>`;
+      $('mapArea').innerHTML=`<div class="empty-state"><div class="empty-box"><div class="empty-symbol">!</div><h2>NO SE PUDO CARGAR LA SEED</h2><p>${esc(error.message || 'Error desconocido.')}<br><br>Vuelve a intentarlo o prueba con otra seed.</p><button class="small-button" id="retrySeed" style="margin-top:15px">REINTENTAR</button></div></div>`;
       $('homeStatus').textContent=error.message||'No se pudo cargar el mapa.';$('homeStatus').classList.add('error');
       $('topMeta').textContent='Error de consulta';
       const retry=$('retrySeed');if(retry)retry.addEventListener('click',()=>loadSeed(seed));
@@ -411,7 +411,6 @@ import { exportPng } from './export-image.js';
       head.addEventListener('click',toggle);
       btn.addEventListener('click',e=>{e.stopPropagation();toggle(e);});
       section.dataset.collapsibleReady='1';
-      if(section.querySelector('#importButton')){section.classList.add('collapsed');btn.textContent='▸';}
     });
   }
 
@@ -816,9 +815,6 @@ import { exportPng } from './export-image.js';
   const finishPan=e=>{touches.delete(e.pointerId);isDraggingMap=false;$('mapArea').classList.remove('dragging');};
   window.addEventListener('pointerup',finishPan);
   window.addEventListener('pointercancel',finishPan);
-
-  $('importButton').addEventListener('click',()=>$('fileInput').click());
-  $('fileInput').addEventListener('change',e=>{importJsonFiles([...(e.target.files||[])]).finally(()=>{e.target.value='';});});
   document.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;$('fileDrop').classList.add('show');});
   document.addEventListener('dragover',e=>e.preventDefault());
   document.addEventListener('dragleave',e=>{e.preventDefault();dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$('fileDrop').classList.remove('show');});

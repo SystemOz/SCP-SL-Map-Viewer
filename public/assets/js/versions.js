@@ -46,8 +46,8 @@ export function createVersions({ toast, onChange }) {
     const c = v.verification || {};
     let note = '';
     if (c.status === 'no-coincide') note = `Coinciden ${c.roomsOk} de ${c.rooms} salas con los volcados reales. Esta versión del juego genera los mapas de otra forma: no te fíes de sus resultados.`;
-    else if (v.engineChanged) note = 'El generador de origen cambió junto a estas plantillas. Compáralas con un volcado de tu servidor.';
-    else if (c.status !== 'verificada') note = 'Inicia tu servidor con SeedDump 2 para compararla con un mapa real.';
+    else if (v.engineChanged) note = 'Todavía no se ha comparado con un mapa real del juego.';
+    else if (c.status !== 'verificada') note = 'Todavía no se ha comparado con un mapa real del juego.';
     return `<article class="ver-card ${v.version === version ? 'active' : ''}">
       <div class="ver-card-head"><strong title="${esc(v.version)}">${esc(shortVersion(v.version))}</strong>${v.beta ? '<span class="ver-badge beta">BETA</span>' : ''}${badge(v)}</div>
       <small>${SOURCE_LABEL[v.source] || esc(v.source)}${v.installedAt ? ` · ${new Date(v.installedAt).toLocaleDateString()}` : ''}${v.layouts ? ` · LAYOUTS ${Object.values(v.layouts).join(' / ')}` : ''}</small>
@@ -57,7 +57,7 @@ export function createVersions({ toast, onChange }) {
   }
 
   function guideNew() {
-    return `<details class="ver-help"><summary>¿Salió una versión nueva del juego?</summary><p>No tienes que hacer nada: cuando esté lista, llegará con una actualización del visor.</p><p>Si tienes un servidor dedicado y no quieres esperar, ejecuta <b>servidor-beta\\servidor-beta.bat</b> y sigue sus opciones. Aparecerá aquí sola.</p></details>`;
+    return `<details class="ver-help"><summary>¿Salió una versión nueva del juego?</summary><p>No tienes que hacer nada: cuando esté lista, llegará con una actualización del visor.</p></details>`;
   }
 
   function appSection() {

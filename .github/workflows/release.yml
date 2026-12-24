@@ -32,11 +32,10 @@ jobs:
             echo "La v$VERSION ya está publicada."
             exit 0
           fi
-          node scripts/notas.mjs "$VERSION" > /tmp/notas.md
+          node .github/notas.mjs "$VERSION" > /tmp/notas.md
           NOMBRE=SCP-SL-Map-Viewer
           mkdir -p "/tmp/zip/$NOMBRE"
           git archive HEAD | tar -x -C "/tmp/zip/$NOMBRE"
-          rm -rf "/tmp/zip/$NOMBRE/.github"
           cp -r node_modules "/tmp/zip/$NOMBRE/"
           (cd /tmp/zip && zip -qr "/tmp/$NOMBRE.zip" "$NOMBRE")
           gh release create "v$VERSION" "/tmp/$NOMBRE.zip" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file /tmp/notas.md

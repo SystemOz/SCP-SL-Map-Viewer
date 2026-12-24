@@ -5,11 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 
 process.env.SCPSL_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'scpsl-test-'));
-const store = await import('../api/services/template-store.js');
-const { getMapBySeed } = await import('../api/services/map.service.js');
-const { compareVersions, isPrerelease } = await import('../api/utils/versions.js');
-const { DEMO_SEEDS } = await import('../public/assets/js/demo-seeds.js');
-const bundled = () => JSON.parse(fs.readFileSync(new URL('../api/templates/14.2.9.json', import.meta.url), 'utf8'));
+const store = await import('../../api/services/template-store.js');
+const { getMapBySeed } = await import('../../api/services/map.service.js');
+const { compareVersions, isPrerelease } = await import('../../api/utils/versions.js');
+const { DEMO_SEEDS } = await import('../../public/assets/js/demo-seeds.js');
+const bundled = () => JSON.parse(fs.readFileSync(new URL('../../api/templates/14.2.9.json', import.meta.url), 'utf8'));
 
 store.loadAll();
 store.addBundledSnapshots('14.2.9', DEMO_SEEDS);

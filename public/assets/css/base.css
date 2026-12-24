@@ -93,8 +93,6 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .detail-grid small{display:block;color:#748697;font-size:8px;letter-spacing:1px;text-transform:uppercase}
 .detail-grid strong{display:block;margin-top:2px;color:#e1e9ef;font:700 10px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.import-panel{padding:11px;border:1px dashed #394b5c;border-radius:10px;background:#101922}
-.import-panel p{margin:0 0 9px;color:#8394a3;font-size:9px;line-height:1.6}
 .import-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .import-actions .small-button{flex:1}
 /* workspace */
@@ -214,7 +212,6 @@ body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:
 .room-entry.selected{background:#183434;border-color:#3c7167}
 .room-entry .room-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:8px;background:#15202a;border:1px solid #2d3f4e;font-size:12px;color:#d6e3ee;flex:0 0 22px}
 .room-entry small{margin-left:auto;min-width:24px;text-align:center;padding:2px 6px;border-radius:999px;background:#18232d;border:1px solid #2c3a47;color:#90a3b4;font-size:9px;font-weight:800}
-.import-panel{border-style:solid;border-color:#223242;border-radius:12px}
 .map-toolbar{gap:10px}
 .workspace{overflow:auto;scrollbar-width:none;cursor:grab}
 .workspace::-webkit-scrollbar{display:none}
